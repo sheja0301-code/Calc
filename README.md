@@ -26,7 +26,9 @@ Publish the website in Localhost.
 
 ## PROGRAM :
 
-<html >
+## calc.html
+```html
+<html>
 <head>
   <meta charset="UTF-8">
   <title>Sheja Calculator</title>
@@ -62,21 +64,18 @@ Publish the website in Localhost.
     <button onclick="appendOperator('+')">+</button>
     <br>
 
-    <button onclick="squareNumber()">x²</button>
     <button onclick="appendNumber('0')">0</button>
     <button onclick="appendNumber('.')">.</button>
-    <button onclick="squareRoot()">√</button>
-    <br>
-
     <button class="equal" onclick="calculate()">=</button>
   </div>
 
   <script src="calc.js"></script>
 </body>
 </html>
+```
 
-
-
+## style.css
+```css
 body {
   background-color: #f3e8ff;
   text-align: center;
@@ -128,8 +127,10 @@ button:hover {
   width: 150px;
   background-color: #ff6fb5;
 }
+```
 
-
+## calc.js
+```javascript
 let display = document.getElementById("display");
 
 function appendNumber(number) {
@@ -141,10 +142,9 @@ function appendNumber(number) {
 }
 
 function appendOperator(operator) {
-  if (display.innerHTML === "Error") {
-    display.innerHTML = "0";
+  if (display.innerHTML !== "Error") {
+    display.innerHTML += operator;
   }
-  display.innerHTML += operator;
 }
 
 function clearDisplay() {
@@ -152,37 +152,25 @@ function clearDisplay() {
 }
 
 function deleteLast() {
-  if (display.innerHTML === "Error") {
+  if (display.innerHTML.length > 1 && display.innerHTML !== "Error") {
+    display.innerHTML = display.innerHTML.slice(0, -1);
+  } else {
     display.innerHTML = "0";
-    return;
   }
-  display.innerHTML = display.innerHTML.slice(0, -1) || "0";
 }
 
 function calculate() {
   try {
     display.innerHTML = eval(display.innerHTML);
-  } catch {
+  } catch (error) {
     display.innerHTML = "Error";
   }
 }
+```
 
-function squareNumber() {
-  try {
-    display.innerHTML = Math.pow(eval(display.innerHTML), 2);
-  } catch {
-    display.innerHTML = "Error";
-  }
-}
+    
+ 
 
-function squareRoot() {
-  try {
-    let result = Math.sqrt(eval(display.innerHTML));
-    display.innerHTML = isNaN(result) ? "Error" : result;
-  } catch {
-    display.innerHTML = "Error";
-  }
-}
 
 ## OUTPUT:
 
