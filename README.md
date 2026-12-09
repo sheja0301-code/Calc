@@ -25,9 +25,8 @@ Validate the HTML and CSS code.
 Publish the website in Localhost.
 
 ## PROGRAM :
-calc.html
-<!DOCTYPE html>
-<html lang="en">
+###calc.html
+<html >
 <head>
   <meta charset="UTF-8">
   <title>Sheja Calculator</title>
@@ -76,7 +75,7 @@ calc.html
 </body>
 </html>
 
-style.css
+###style.css
 
 body {
   background-color: #f3e8ff;
@@ -130,7 +129,7 @@ button:hover {
   background-color: #ff6fb5;
 }
 
-calc.js
+###calc.js
 let display = document.getElementById("display");
 
 function appendNumber(number) {
